@@ -1,0 +1,10 @@
+{
+  "validation_review_target": 0.2,
+  "threshold": 0.8369048735804852,
+  "test_reports": 61160,
+  "top1_accuracy": 0.9047907128842381,
+  "top3_accuracy": 0.987410071942446,
+  "test_flagged": 13727,
+  "flagged_accuracy": 0.7065637065637066,
+  "accepted_accuracy": 0.9621571479771467
+}

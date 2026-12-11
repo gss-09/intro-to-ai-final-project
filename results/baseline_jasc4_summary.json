@@ -1,0 +1,24 @@
+{
+  "minimum_training_support": 100,
+  "classes": 68,
+  "original_splits": [
+    54522,
+    6059,
+    61160
+  ],
+  "unambiguous_four_digit_splits": [
+    54437,
+    6050,
+    61065
+  ],
+  "eligible_splits": [
+    48916,
+    5456,
+    54816
+  ],
+  "test_coverage": 0.8962720732504905,
+  "val_macro_f1": 0.7739094915845753,
+  "test_macro_f1": 0.7205413515278418,
+  "test_accuracy": 0.7934909515469936,
+  "test_chapter_accuracy": 0.9229786923525978
+}

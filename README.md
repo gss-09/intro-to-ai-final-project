@@ -13,7 +13,7 @@ Given the free-text description in an FAA Service Difficulty Report (SDR), predi
 | **Sun Nov 29, night** | Presentation (10 min + 2 min Q&A) | In progress |
 | Dec 11, 11:59 pm | 4–6 page report on the course template + supplementary ZIP | Not started |
 
-## Current state (Nov 26)
+## Current state (Dec 11)
 
 | Step | Status |
 | --- | --- |
@@ -22,8 +22,11 @@ Given the free-text description in an FAA Service Difficulty Report (SDR), predi
 | Leakage check + masking | Done: see below |
 | Baseline (`baseline.py`) | Done: test accuracy 0.905, macro-F1 0.799 |
 | DistilBERT (`bert.py`) | Done: test accuracy 0.911, macro-F1 0.804 (2 epochs, ~31 min on Apple MPS) |
-| Learning curve (training-set size) | Planned |
-| Error analysis | Planned |
+| Learning curve (training-set size) | Logistic regression complete at 10%, 30%, and 100%. DistilBERT complete at 10% and 100%, with 30% running on Oracle. |
+| DistilBERT third epoch | Queued after the 30% run |
+| Four-digit JASC classification | Done for 68 eligible codes, with 89.6% test coverage |
+| Top-three predictions and confidence flagging | Done for the logistic regression baseline |
+| Error analysis | Completed for the original models: common confusion pairs and disagreement examples |
 | Slides | Planned |
 | Report | Planned |
 
@@ -80,6 +83,32 @@ What DistilBERT shows so far:
 - **Same weak systems:** `31` 0.23, `51` 0.41, `30` 0.61. Both models fail on the same chapters, which points to label overlap rather than model capacity. DistilBERT gains most on `49` APU (+0.04), `56` windows (+0.04) and `78` exhaust (+0.03), and loses most on `73` engine fuel (−0.05) and `75` engine air (−0.03).
 
 Files: `results/baseline_test.json` and `results/bert_frac1_test.json` (per-class scores), `results/*_confusion.png`, `results/baseline_top_words.json`, `results/bert_frac1_log.csv` (per-epoch loss and validation macro-F1).
+
+### Where the models disagree
+
+On the 61,160 held-out reports, the models predicted different chapters for 3,862 reports (6.3%). DistilBERT alone matched the recorded label on 1,883 reports, logistic regression alone matched it on 1,502, and both missed it on 477. The most frequent error for either model was predicting equipment and furnishings (25) for reports labeled doors (52): 859 reports for logistic regression and 1,069 for DistilBERT.
+
+| Held-out report, paraphrased | Recorded chapter | Logistic regression | DistilBERT |
+| --- | --- | --- | --- |
+| A beam below a passenger-door opening had corrosion. | 53 Fuselage | 52 Doors | 53 Fuselage |
+| A lower main beam on the passenger door itself was cracked and replaced. | 52 Doors | 52 Doors | 53 Fuselage |
+| The engine fuel-flow indicator stopped working after takeoff. | 31 Indicating and recording | 28 Fuel | 73 Engine fuel |
+
+The first pair illustrates how similar door and beam wording can refer to either the door assembly or the surrounding structure. The last example mentions a fuel system, but the reported fault is with its indicator. These cases were selected to illustrate different types of disagreements. Aggregate counts are in `results/model_disagreements.json`.
+
+### Follow-up experiments
+
+The learning curve uses stratified samples of the 2024 training split and evaluates on the same 61,160 reports from 2025. Entries are test macro-F1.
+
+| Training fraction | Logistic regression | DistilBERT (2 epochs) |
+| --- | ---: | ---: |
+| 10% | 0.720 | 0.377 |
+| 30% | 0.770 | Running |
+| 100% | 0.799 | 0.804 |
+
+The four-digit logistic regression experiment retained the 68 codes with at least 100 unambiguously labeled training reports. It covered 54,816 of 61,160 test reports (89.6%) and achieved 79.35% exact-code accuracy and 0.721 macro-F1 on that subset. Collapsing predictions to two digits yielded 92.30% chapter accuracy on the same subset. See `results/baseline_jasc4_summary.json`.
+
+The two-digit baseline achieved 98.74% top-three accuracy. A threshold set to flag 20% of 2024 validation reports flagged 22.44% of the 2025 test reports. Top-one accuracy was 70.66% on flagged reports and 96.22% on reports above or at the threshold. See `results/baseline_review.json`.
 
 ## Files
 

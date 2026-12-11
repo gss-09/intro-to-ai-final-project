@@ -1,0 +1,63 @@
+{
+  "test_reports": 61160,
+  "same_prediction": 57298,
+  "baseline_only_correct": 1502,
+  "distilbert_only_correct": 1883,
+  "both_wrong_different_predictions": 477,
+  "top_confusions": {
+    "baseline": [
+      {
+        "true": "52",
+        "predicted": "25",
+        "reports": 859
+      },
+      {
+        "true": "53",
+        "predicted": "52",
+        "reports": 635
+      },
+      {
+        "true": "52",
+        "predicted": "53",
+        "reports": 313
+      },
+      {
+        "true": "53",
+        "predicted": "51",
+        "reports": 214
+      },
+      {
+        "true": "53",
+        "predicted": "57",
+        "reports": 184
+      }
+    ],
+    "distilbert": [
+      {
+        "true": "52",
+        "predicted": "25",
+        "reports": 1069
+      },
+      {
+        "true": "52",
+        "predicted": "53",
+        "reports": 444
+      },
+      {
+        "true": "53",
+        "predicted": "52",
+        "reports": 344
+      },
+      {
+        "true": "57",
+        "predicted": "53",
+        "reports": 160
+      },
+      {
+        "true": "53",
+        "predicted": "51",
+        "reports": 138
+      }
+    ]
+  }
+}
