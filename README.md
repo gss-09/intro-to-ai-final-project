@@ -11,7 +11,7 @@ Given the free-text description in an FAA Service Difficulty Report (SDR), predi
 | --- | --- | --- |
 | Sep 28 | One-page proposal | Submitted (`COSC_4368_Final_Project_Proposal.pdf`) |
 | **Sun Nov 29, night** | Presentation (10 min + 2 min Q&A) | In progress |
-| Dec 11, 11:59 pm | 4–6 page report on the course template + supplementary ZIP | Not started |
+| Dec 11, 11:59 pm | 4–6 page report on the course template + supplementary ZIP | [Report PDF](output/pdf/COSC%204368%20Final%20Report.pdf) and [supplement ZIP](output/pdf/COSC%204368%20Supplement.zip) ready |
 
 ## Current state (Dec 11)
 
@@ -28,7 +28,7 @@ Given the free-text description in an FAA Service Difficulty Report (SDR), predi
 | Top-three predictions and confidence flagging | Done for the logistic regression baseline |
 | Error analysis | Completed for the original models: common confusion pairs and disagreement examples |
 | Slides | Planned |
-| Report | Planned |
+| Report | Complete using the results available at the report cutoff |
 
 ### Data and splits
 
